@@ -106,7 +106,7 @@ const UnderlayLayerBase = ({ floor }: UnderlayLayerProps): ReactNode => {
     const transform = `translate(${underlay.position.x} ${underlay.position.y}) rotate(${underlay.rotation}) scale(${underlay.scale})`
 
     if (underlay.kind === 'vector') {
-        const d = underlay.segments.map(([x1, y1, x2, y2]) => `M${x1} ${y1}L${x2} ${y2}`).join('')
+        const d = (underlay.segments ?? []).map(([x1, y1, x2, y2]) => `M${x1} ${y1}L${x2} ${y2}`).join('')
 
         return (
             <g transform={transform} opacity={underlay.opacity} pointerEvents='none'>
@@ -283,8 +283,8 @@ export const OpeningSymbol = ({ wall, opening, selected, hovered, highlighted, k
         const panel = opening.width * 0.55
         symbol = (
             <g>
-                <rect x={x0} y={-t * 0.3} width={panel} height={t * 0.22} fill={PAPER} {...common} />
-                <rect x={x1 - panel} y={t * 0.08} width={panel} height={t * 0.22} fill={PAPER} {...common} />
+                <rect x={x0} y={-t * 0.3} width={panel} height={t * 0.22} {...common} />
+                <rect x={x1 - panel} y={t * 0.08} width={panel} height={t * 0.22} {...common} />
             </g>
         )
     }

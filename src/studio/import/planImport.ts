@@ -69,7 +69,7 @@ const rasterisePdf = async (file: File): Promise<Blob> => {
     await page.render({ canvas, canvasContext: ctx, viewport }).promise
 
     const blob = await canvasToBlob(canvas)
-    void pdf.destroy()
+    void (pdf as unknown as { destroy?: () => Promise<void> }).destroy?.()
 
     return blob
 }

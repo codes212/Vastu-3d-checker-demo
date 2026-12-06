@@ -9,7 +9,7 @@ export interface SiteObjectSpec {
 }
 
 export interface PropertyTemplate {
-    id: PropertyType
+    id: Exclude<PropertyType, 'custom'>
     label: string
     description: string
     plot: { w: [number, number], d: [number, number] }

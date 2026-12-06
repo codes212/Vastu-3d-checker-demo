@@ -268,14 +268,14 @@ export const buildReport = async (project: Project, options: ReportOptions): Pro
 
     for (const finding of analysis.findings) {
         const rule = getRule(finding.ruleId)
-        const blocks: Array<{ text: string, size: number, bold?: boolean, color?: [number, number, number] }> = [
-            { text: `${SEVERITY_LABELS[finding.severity].toUpperCase()}  ${finding.ruleName}`, size: 10, bold: true, color: finding.severity === 'major' ? [180, 60, 50] : finding.severity === 'moderate' ? [170, 120, 30] : [70, 110, 160] },
+        const blocks: Array<{ text: string, size: number, bold?: boolean, color?: [number, number, number] }> = ([
+            { text: `${SEVERITY_LABELS[finding.severity].toUpperCase()}  ${finding.ruleName}`, size: 10, bold: true, color: (finding.severity === 'major' ? [180, 60, 50] : finding.severity === 'moderate' ? [170, 120, 30] : [70, 110, 160]) as [number, number, number] },
             { text: finding.message, size: 9 },
             { text: rule ? rule.explanation : '', size: 8.5, color: [90, 82, 72] },
             { text: rule ? `Correction: ${rule.corrections.join(' ')}` : '', size: 8.5, color: [60, 90, 60] },
             { text: rule && rule.remedies.length ? `Traditional remedies (do not change the architecture): ${rule.remedies.map(remedy => remedy.text).join(' ')}` : '', size: 8, color: [110, 100, 88] },
             { text: rule ? `Basis: ${BASIS_LABELS[rule.basis]}. ${CONFIDENCE_LABELS[rule.confidence]}. Source: ${rule.source}` : '', size: 7.5, color: [140, 130, 118] }
-        ].filter(block => block.text)
+        ] as Array<{ text: string, size: number, bold?: boolean, color?: [number, number, number] }>).filter(block => block.text)
 
         const lines = blocks.map(block => ({ ...block, lines: doc.splitTextToSize(block.text, PAGE.w - PAGE.margin * 2) as string[] }))
         const height = lines.reduce((sum, block) => sum + block.lines.length * block.size * 0.42 + 1.2, 0) + 4

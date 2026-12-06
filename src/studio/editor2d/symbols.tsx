@@ -48,7 +48,7 @@ interface SymbolProps {
 }
 
 const rect = (x: number, y: number, w: number, h: number, fill: string, extra: Record<string, unknown> = {}, radius = 0): ReactNode => (
-    <rect x={x} y={y} width={Math.max(1, w)} height={Math.max(1, h)} rx={radius} fill={fill} {...line} {...extra} style={{ fill }} />
+    <rect x={x} y={y} width={Math.max(1, w)} height={Math.max(1, h)} rx={radius} {...line} {...extra} style={{ fill }} />
 )
 
 export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolProps): ReactNode => {
@@ -98,7 +98,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
             const back = Math.min(220, mainDepth * 0.24)
             return (
                 <g>
-                    <path d={`M ${-hw} ${-hd} L ${hw} ${-hd} L ${hw} ${hd} L ${hw - chaiseW} ${hd} L ${hw - chaiseW} ${-hd + mainDepth} L ${-hw} ${-hd + mainDepth} Z`} fill={soft} {...line} style={{ fill: soft }} />
+                    <path d={`M ${-hw} ${-hd} L ${hw} ${-hd} L ${hw} ${hd} L ${hw - chaiseW} ${hd} L ${hw - chaiseW} ${-hd + mainDepth} L ${-hw} ${-hd + mainDepth} Z`} {...line} style={{ fill: soft }} />
                     {rect(-hw, -hd, w, back, tint(primary, 0.4), {}, 40)}
                     {rect(-hw, -hd, 200, mainDepth, tint(primary, 0.4), {}, 40)}
                     {rect(hw - 200, -hd, 200, d, tint(primary, 0.4), {}, 40)}
@@ -142,7 +142,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
         case 'table-round':
             return (
                 <g>
-                    <ellipse cx={0} cy={0} rx={hw} ry={hd} fill={tint(primary, 0.5)} {...line} style={{ fill: tint(primary, 0.5) }} />
+                    <ellipse cx={0} cy={0} rx={hw} ry={hd} {...line} style={{ fill: tint(primary, 0.5) }} />
                     <ellipse cx={0} cy={0} rx={hw * 0.75} ry={hd * 0.75} {...thin} />
                 </g>
             )
@@ -160,7 +160,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
                 <g>
                     {rect(-hw, -hd, w, d, tint(primary, 0.5), {}, 15)}
                     {rect(hw - Math.min(450, w * 0.3), -hd + 30, Math.min(420, w * 0.3) - 30, d - 60, 'none', thin)}
-                    <circle cx={-w * 0.1} cy={hd + 250} r={230} fill={tint(secondary ?? '#555555', 0.6)} {...thin} strokeDasharray='40 30' style={{ fill: 'none' }} />
+                    <circle cx={-w * 0.1} cy={hd + 250} r={230} {...thin} strokeDasharray='40 30' style={{ fill: 'none' }} />
                 </g>
             )
 
@@ -207,7 +207,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
                 const depth = 600
                 return (
                     <g>
-                        <path d={`M ${-hw} ${-hd} L ${hw} ${-hd} L ${hw} ${hd} L ${hw - depth} ${hd} L ${hw - depth} ${-hd + depth} L ${-hw} ${-hd + depth} Z`} fill={tint(secondary ?? '#777777', 0.55)} {...line} style={{ fill: tint(secondary ?? '#777777', 0.55) }} />
+                        <path d={`M ${-hw} ${-hd} L ${hw} ${-hd} L ${hw} ${hd} L ${hw - depth} ${hd} L ${hw - depth} ${-hd + depth} L ${-hw} ${-hd + depth} Z`} {...line} style={{ fill: tint(secondary ?? '#777777', 0.55) }} />
                         <path d={`M ${-hw} ${-hd + depth - 40} L ${hw - depth + 40} ${-hd + depth - 40} L ${hw - depth + 40} ${hd}`} {...thin} />
                     </g>
                 )
@@ -268,7 +268,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
             return (
                 <g>
                     {rect(-hw, -hd, w, d * 0.28, '#ffffff', {}, 30)}
-                    <ellipse cx={0} cy={-hd + d * 0.28 + (d * 0.72) / 2} rx={hw * 0.85} ry={(d * 0.72) / 2} fill='#ffffff' {...line} style={{ fill: '#ffffff' }} />
+                    <ellipse cx={0} cy={-hd + d * 0.28 + (d * 0.72) / 2} rx={hw * 0.85} ry={(d * 0.72) / 2} style={{ fill: '#ffffff' }} />
                     <ellipse cx={0} cy={-hd + d * 0.28 + (d * 0.72) / 2} rx={hw * 0.55} ry={(d * 0.72) / 3} {...thin} />
                 </g>
             )
@@ -305,7 +305,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
             const leaves = 7
             return (
                 <g>
-                    <circle cx={0} cy={0} r={r} fill={tint(secondary ?? '#5d8c42', 0.45)} {...line} style={{ fill: tint(secondary ?? '#5d8c42', 0.45) }} />
+                    <circle cx={0} cy={0} r={r} {...line} style={{ fill: tint(secondary ?? '#5d8c42', 0.45) }} />
                     {Array.from({ length: leaves }, (_, i) => {
                         const angle = (i / leaves) * Math.PI * 2
                         return <path key={i} d={`M 0 0 L ${Math.cos(angle) * r * 0.85} ${Math.sin(angle) * r * 0.85}`} {...thin} />
@@ -325,8 +325,8 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
             }).join(' ')
             return (
                 <g>
-                    <path d={`${path} Z`} fill={tint(secondary ?? '#4f7a3a', 0.5)} fillOpacity={0.75} {...line} style={{ fill: tint(secondary ?? '#4f7a3a', 0.5) }} />
-                    <circle cx={0} cy={0} r={r * 0.12} fill={tint(primary, 0.3)} {...line} style={{ fill: tint(primary, 0.3) }} />
+                    <path d={`${path} Z`} fillOpacity={0.75} {...line} style={{ fill: tint(secondary ?? '#4f7a3a', 0.5) }} />
+                    <circle cx={0} cy={0} r={r * 0.12} {...line} style={{ fill: tint(primary, 0.3) }} />
                 </g>
             )
         }
@@ -342,7 +342,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
         case 'statue':
             return (
                 <g>
-                    <ellipse cx={0} cy={0} rx={hw} ry={hd} fill={tint(primary, 0.4)} {...line} style={{ fill: tint(primary, 0.4) }} />
+                    <ellipse cx={0} cy={0} rx={hw} ry={hd} {...line} style={{ fill: tint(primary, 0.4) }} />
                     <path d={`M ${-hw * 0.5} ${hd * 0.4} L 0 ${-hd * 0.5} L ${hw * 0.5} ${hd * 0.4} Z`} {...thin} />
                 </g>
             )
@@ -350,7 +350,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
         case 'symbol':
             return (
                 <g>
-                    <path d={`M 0 ${-hd} L ${hw} 0 L 0 ${hd} L ${-hw} 0 Z`} fill={tint(primary, 0.45)} {...line} style={{ fill: tint(primary, 0.45) }} />
+                    <path d={`M 0 ${-hd} L ${hw} 0 L 0 ${hd} L ${-hw} 0 Z`} {...line} style={{ fill: tint(primary, 0.45) }} />
                     <circle cx={0} cy={0} r={Math.min(hw, hd) * 0.3} {...thin} />
                 </g>
             )
@@ -358,7 +358,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
         case 'water':
             return (
                 <g>
-                    <ellipse cx={0} cy={0} rx={hw} ry={hd} fill='#cfe3ec' {...line} style={{ fill: '#cfe3ec' }} />
+                    <ellipse cx={0} cy={0} rx={hw} ry={hd} style={{ fill: '#cfe3ec' }} />
                     <ellipse cx={0} cy={0} rx={hw * 0.65} ry={hd * 0.65} stroke='#4f8fa8' strokeWidth={0.8} vectorEffect='non-scaling-stroke' fill='none' />
                     <ellipse cx={0} cy={0} rx={hw * 0.3} ry={hd * 0.3} stroke='#4f8fa8' strokeWidth={0.8} vectorEffect='non-scaling-stroke' fill='none' />
                 </g>
@@ -368,7 +368,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
             const r = Math.min(hw, hd)
             return (
                 <g>
-                    <circle cx={0} cy={0} r={r} fill='#fff6dc' {...line} style={{ fill: '#fff6dc' }} />
+                    <circle cx={0} cy={0} r={r} style={{ fill: '#fff6dc' }} />
                     <path d={`M ${-r * 0.7} ${-r * 0.7} L ${r * 0.7} ${r * 0.7} M ${r * 0.7} ${-r * 0.7} L ${-r * 0.7} ${r * 0.7}`} {...thin} />
                 </g>
             )
@@ -401,7 +401,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
                 }
                 return (
                     <g>
-                        <path d={`M ${-hw} ${hd} L ${-hw} ${-hd} L ${hw} ${-hd} L ${hw} ${-hd + flight} L ${-hw + flight} ${-hd + flight} L ${-hw + flight} ${hd} Z`} fill={tint(primary, 0.5)} {...line} style={{ fill: tint(primary, 0.5) }} />
+                        <path d={`M ${-hw} ${hd} L ${-hw} ${-hd} L ${hw} ${-hd} L ${hw} ${-hd + flight} L ${-hw + flight} ${-hd + flight} L ${-hw + flight} ${hd} Z`} {...line} style={{ fill: tint(primary, 0.5) }} />
                         {items}
                         <path d={`M ${-hw + flight / 2} ${hd - 80} L ${-hw + flight / 2} ${-hd + flight / 2} L ${hw - 120} ${-hd + flight / 2}`} {...line} markerEnd='url(#vs-arrow)' />
                     </g>
@@ -423,7 +423,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
 
         case 'column':
             return variant === 'round'
-                ? <circle cx={0} cy={0} r={Math.min(hw, hd)} fill='#4a443d' {...line} style={{ fill: '#4a443d' }} />
+                ? <circle cx={0} cy={0} r={Math.min(hw, hd)} style={{ fill: '#4a443d' }} />
                 : rect(-hw, -hd, w, d, '#4a443d')
 
         case 'tank':
@@ -436,7 +436,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
                 )
                 : (
                     <g>
-                        <circle cx={0} cy={0} r={Math.min(hw, hd)} fill={tint(primary, 0.5)} {...line} style={{ fill: tint(primary, 0.5) }} />
+                        <circle cx={0} cy={0} r={Math.min(hw, hd)} {...line} style={{ fill: tint(primary, 0.5) }} />
                         <circle cx={0} cy={0} r={Math.min(hw, hd) * 0.4} {...thin} />
                     </g>
                 )
@@ -465,8 +465,8 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
             return (
                 <g>
                     {rect(-hw, -hd, w, d, tint(primary, 0.5))}
-                    <path d={`M ${-hw * 0.6} ${hd * 0.3} L 0 ${-hd * 0.6} L ${hw * 0.6} ${hd * 0.3} Z`} fill={tint(secondary ?? '#c9a050', 0.4)} {...thin} style={{ fill: tint(secondary ?? '#c9a050', 0.4) }} />
-                    <circle cx={0} cy={hd * 0.55} r={Math.min(hw, hd) * 0.12} fill='#e9a23b' {...thin} style={{ fill: '#e9a23b' }} />
+                    <path d={`M ${-hw * 0.6} ${hd * 0.3} L 0 ${-hd * 0.6} L ${hw * 0.6} ${hd * 0.3} Z`} {...thin} style={{ fill: tint(secondary ?? '#c9a050', 0.4) }} />
+                    <circle cx={0} cy={hd * 0.55} r={Math.min(hw, hd) * 0.12} style={{ fill: '#e9a23b' }} />
                 </g>
             )
 
@@ -500,7 +500,7 @@ export const PlanSymbol = ({ style, variant, w, d, primary, secondary }: SymbolP
                 <g>
                     {Array.from({ length: stones }, (_, i) => {
                         const y = -hd + (d / stones) * (i + 0.5)
-                        return <ellipse key={i} cx={(i % 2 === 0 ? -1 : 1) * w * 0.1} cy={y} rx={hw * 0.6} ry={Math.min(hd / stones, hw) * 0.7} fill={tint(primary, 0.4)} {...thin} style={{ fill: tint(primary, 0.4) }} />
+                        return <ellipse key={i} cx={(i % 2 === 0 ? -1 : 1) * w * 0.1} cy={y} rx={hw * 0.6} ry={Math.min(hd / stones, hw) * 0.7} {...thin} style={{ fill: tint(primary, 0.4) }} />
                     })}
                 </g>
             )
